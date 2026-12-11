@@ -85,7 +85,7 @@ def main():
     if result.get('groupId'):
       group = GetGroup(result['groupId']).get('EndPointGroup', {})
       gname = group.get('name', '')
-      gdesc = group.get('description', ''))
+      gdesc = group.get('description', '')
     
     print(f"{mac}  {gname}   {gdesc} " )
      
