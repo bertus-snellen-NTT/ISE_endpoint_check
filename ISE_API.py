@@ -22,8 +22,20 @@ def GetGroups():
   return (data)
 
 
+def readmac():
+  print("Enter MAC addresses (comma or space separated, one per line). Empty line to finish:")
+  maclist = []
+  while True:
+    line = input().strip()
+    if not line:
+      break
+    maclist.extend(m.strip() for m in line.replace(',', ' ').split() if m.strip())
+  return maclist
+
+
 def main():
-  readmac()
+  maclist = readmac()
+  print(maclist)
 
 if __name__ == "__main__":
   main()
