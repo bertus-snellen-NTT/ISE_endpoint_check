@@ -79,7 +79,9 @@ def main():
   for mac in maclist:
     result = EPbyMac(mac)
     if result.get('error') == 404:
-      print(mac, 'not found')
+      #print(mac, 'not found')
+      gname = "not found"
+      gdesc = ""
       continue
     
     if result.get('groupId'):
