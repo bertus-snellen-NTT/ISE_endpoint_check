@@ -83,8 +83,8 @@ def main():
       continue
     print(mac, result)
     if result.get('groupId'):
-      group = GetGroup(result['groupId'])
-      print(group)
+      group = GetGroup(result['groupId']).get('EndPointGroup', {})
+      print(group.get('name', ''), '-', group.get('description', ''))
 
 if __name__ == "__main__":
   main()
