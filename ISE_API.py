@@ -1,5 +1,29 @@
+import getpass
 import json
+import os
 import requests
+
+configfile = 'ise_config.json'
+
+
+def getconfig():
+  global ise, apiuser, passw
+  if os.path.isfile(configfile):
+    with open(configfile) as f:
+      config = json.load(f)
+  else:
+    config = {}
+  if not config.get('ise'):
+    config['ise'] = input('ISE server address: ').strip()
+  if not config.get('apiuser'):
+    config['apiuser'] = input('API user: ').strip()
+  if not config.get('passw'):
+    config['passw'] = getpass.getpass('API password: ')
+  with open(configfile, 'w') as f:
+    json.dump(config, f)
+  ise = config['ise']
+  apiuser = config['apiuser']
+  passw = config['passw']
 
 
 def EPbyMac(mac):
@@ -36,6 +60,7 @@ def readmac():
 
 
 def main():
+  getconfig()
   maclist = readmac()
   for mac in maclist:
     result = EPbyMac(mac)
