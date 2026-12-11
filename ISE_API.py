@@ -1,3 +1,5 @@
+import json
+import requests
 
 
 def EPbyMac(mac):
@@ -35,7 +37,9 @@ def readmac():
 
 def main():
   maclist = readmac()
-  print(maclist)
+  for mac in maclist:
+    result = EPbyMac(mac)
+    print(mac, result)
 
 if __name__ == "__main__":
   main()
