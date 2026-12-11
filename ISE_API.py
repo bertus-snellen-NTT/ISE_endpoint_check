@@ -81,7 +81,7 @@ def main():
     if result.get('error') == 404:
       print(mac, 'not found')
       continue
-    print(mac, result)
+    print(mac)
     if result.get('groupId'):
       group = GetGroup(result['groupId']).get('EndPointGroup', {})
       print(group.get('name', ''), '-', group.get('description', ''))
